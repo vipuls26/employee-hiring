@@ -21,6 +21,9 @@ return new class extends Migration
      */
     public function down(): void
     {
-        
+        Schema::table('users', function (Blueprint $table) {
+            // Drop the foreign key first so rollback works on MySQL.
+            $table->dropConstrainedForeignId('role_id');
+        });
     }
 };
