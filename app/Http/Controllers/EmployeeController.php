@@ -15,7 +15,7 @@ class EmployeeController extends Controller
         // only active job
         $jobs = JobApplication::with('company')->where('status', 'active')->whereDoesntHave('applications', function ($query) {
             $query->where('user_id', Auth::id());
-        })->latest()->get();
+        })->latest()->paginate(3);
         return view('employee.dashboard', compact('jobs'));
     }
 

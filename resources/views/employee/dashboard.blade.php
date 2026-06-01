@@ -59,6 +59,8 @@
                     </form>
                 @endforeach
             </div>
+
+            {{ $jobs->links() }}
         @else
             <div class="flex justify-center">
                 <p class="text-2xl text-gray-500 pt-10"> No job recent job post. </p>
