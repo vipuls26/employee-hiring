@@ -2,10 +2,10 @@
 
     <x-header />
 
-    <div class="flex min-h-screen items-center justify-center bg-gray-50 px-4 py-12 sm:px-6 lg:px-8">
-        <div class="w-full max-w-md space-y-8 bg-white p-8 rounded-xl shadow-md border border-gray-100">
+    <div class="flex min-h-screen items-center justify-center bg-slate-50 px-4 py-12 sm:px-6 lg:px-8">
+        <div class="w-full max-w-md space-y-8 bg-white p-8 rounded-xl shadow-md border border-slate-200">
             <div>
-                <h2 class="text-center text-3xl font-bold tracking-tight text-indigo-500">Register Company</h2>
+                <h2 class="text-center text-3xl font-bold tracking-tight text-slate-700">Register Company</h2>
             </div>
 
             <form action="{{ route('owner.registerCompany') }}" method="POST" class="mt-8 space-y-4">
@@ -23,8 +23,8 @@
                                 placeholder="Enter Company Name"
                                 class="block w-full rounded-md border-0 bg-white
                                 pl-10 pr-3 py-1.5
-                                text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400
-                                focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm" />
+                                text-gray-900 shadow-sm ring-1 ring-inset ring-slate-200 placeholder:text-gray-400
+                                focus:ring-2 focus:ring-inset focus:ring-slate-700 sm:text-sm" />
                         </div>
 
                     </div>
@@ -45,8 +45,8 @@
                                 placeholder="Enter Company Email"
                                 class="block w-full rounded-md border-0 bg-white
                                 pl-10 pr-3 py-1.5
-                                text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400
-                                focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm" />
+                                text-gray-900 shadow-sm ring-1 ring-inset ring-slate-200 placeholder:text-gray-400
+                                focus:ring-2 focus:ring-inset focus:ring-slate-700 sm:text-sm" />
                         </div>
                     </div>
                     @error('email')
@@ -66,8 +66,8 @@
                                 placeholder="Enter Phone Number"
                                 class="block w-full rounded-md border-0 bg-white
                                 pl-10 pr-3 py-1.5
-                                text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400
-                                focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm" />
+                                text-gray-900 shadow-sm ring-1 ring-inset ring-slate-200 placeholder:text-gray-400
+                                focus:ring-2 focus:ring-inset focus:ring-slate-700 sm:text-sm" />
                         </div>
                     </div>
                     @error('phone')
@@ -87,8 +87,8 @@
                                 placeholder="Enter Company Website"
                                 class="block w-full rounded-md border-0 bg-white
                                 pl-10 pr-3 py-1.5 text-gray-900 shadow-sm
-                                ring-1 ring-inset ring-gray-300 placeholder:text-gray-400
-                                focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm" />
+                                ring-1 ring-inset ring-slate-200 placeholder:text-gray-400
+                                focus:ring-2 focus:ring-inset focus:ring-slate-700 sm:text-sm" />
                         </div>
                     </div>
                     @error('website')
@@ -108,8 +108,8 @@
                                 placeholder="Enter Company Location"
                                 class="block w-full rounded-md border-0 bg-white
                                 pl-10 px-3 py-1.5 text-gray-900 shadow-sm ring-1
-                                ring-inset ring-gray-300 placeholder:text-gray-400
-                                focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm" />
+                                ring-inset ring-slate-200 placeholder:text-gray-400
+                                focus:ring-2 focus:ring-inset focus:ring-slate-700 sm:text-sm" />
                         </div>
                     </div>
                     @error('location')
@@ -127,9 +127,9 @@
                             <i class="pi pi-tags absolute p-2.5 text-gray-400"></i>
                             <textarea id="description" name="description" rows="3" placeholder="Enter Company Description"
                                 class="block w-full rounded-md border-0 bg-white  pl-10 py-1.5 px-3
-                                text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300
+                                text-gray-900 shadow-sm ring-1 ring-inset ring-slate-200
                                 placeholder:text-gray-400 focus:ring-2 focus:ring-inset
-                                focus:ring-indigo-600 sm:text-sm">{{ old('description') }}</textarea>
+                                focus:ring-slate-700 sm:text-sm">{{ old('description') }}</textarea>
                         </div>
                     </div>
                     @error('description')
@@ -139,7 +139,7 @@
 
                 <div class="pt-2 pb-10">
                     <button type="submit"
-                        class="flex w-full justify-center rounded-md bg-indigo-600 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-indigo-500 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">Register</button>
+                        class="flex w-full justify-center rounded-md bg-slate-700 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-slate-800 focus-visible:outline-offset-2 focus-visible:outline-slate-700">Register</button>
                 </div>
             </form>
         </div>

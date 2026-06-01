@@ -2,11 +2,11 @@
     <x-header />
 
     <div class="mx-auto max-w-7xl px-4 py-8 mb-15">
-        <div class="mb-8 rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
+        <div class="mb-8 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
             <div class="flex flex-col gap-2 md:flex-row md:items-center md:justify-between">
                 @if (request()->hasAny(['search', 'type', 'company']))
                     <a href="{{ route('employee.dashboard') }}"
-                        class="inline-flex items-center justify-center rounded-xl border border-gray-300 px-4 py-2 text-sm font-medium text-gray-700 transition hover:bg-gray-50">
+                        class="inline-flex items-center justify-center rounded-xl border border-slate-200 px-4 py-2 text-sm font-medium text-gray-700 transition hover:bg-slate-50">
                         Clear filters
                     </a>
                 @endif
@@ -18,13 +18,13 @@
                         <label for="search" class="mb-2 block text-sm font-medium text-gray-700">Search</label>
                         <input id="search" name="search" type="text" value="{{ $search }}"
                             placeholder="Search by job, company, or location"
-                            class="w-full rounded-xl border border-gray-300 px-4 py-3 text-sm text-gray-900 outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100">
+                            class="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm text-gray-900 outline-none transition focus:border-slate-700 focus:ring-2 focus:ring-slate-50">
                     </div>
 
                     <div>
                         <label for="type" class="mb-2 block text-sm font-medium text-gray-700">Job type</label>
                         <select id="type" name="type"
-                            class="w-full rounded-xl border border-gray-300 px-4 py-3 text-sm text-gray-900 outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100">
+                            class="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm text-gray-900 outline-none transition focus:border-slate-700 focus:ring-2 focus:ring-slate-50">
                             <option value="">All job types</option>
                             @foreach ($jobTypes as $jobType)
                                 <option value="{{ $jobType }}" @selected($type === $jobType)>
@@ -37,7 +37,7 @@
                     <div>
                         <label for="company" class="mb-2 block text-sm font-medium text-gray-700">Company</label>
                         <select id="company" name="company"
-                            class="w-full rounded-xl border border-gray-300 px-4 py-3 text-sm text-gray-900 outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100">
+                            class="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm text-gray-900 outline-none transition focus:border-slate-700 focus:ring-2 focus:ring-slate-50">
                             <option value="">All companies</option>
                             @foreach ($companies as $companyItem)
                                 <option value="{{ $companyItem->id }}" @selected((string) $company === (string) $companyItem->id)>
@@ -56,7 +56,8 @@
                 @foreach ($jobs as $job)
                     <form action="{{ route('employee.apply', $job->id) }}" method="POST">
                         @csrf
-                        <div class="group bg-white rounded-2xl shadow-sm border-2 border-gray-300 flex flex-col h-full">
+                        <div
+                            class="group bg-white rounded-2xl shadow-sm border-2 border-slate-200 flex flex-col h-full">
 
                             {{-- job + salary --}}
                             <div class="p-6 flex-grow:1">
@@ -71,13 +72,13 @@
                                     </div>
                                     {{-- job type --}}
                                     <span
-                                        class="inline-block bg-indigo-50 text-indigo-700 text-xs font-semibold px-3 py-1 rounded-full border border-indigo-100/50">
+                                        class="inline-block bg-slate-50 text-slate-700 text-xs font-semibold px-3 py-1 rounded-full border border-slate-200">
                                         {{ $job->type }}
                                     </span>
                                 </div>
 
                                 {{-- company detail --}}
-                                <div class="space-y-3 bg-gray-50 rounded-xl p-4 mt-4">
+                                <div class="space-y-3 bg-slate-50 rounded-xl p-4 mt-4">
                                     <div class="flex items-center text-gray-700">
                                         <i class="pi pi-building text-gray-400 w-5"></i>
                                         <span
@@ -95,9 +96,9 @@
                             </div>
 
                             {{-- apply --}}
-                            <div class="p-3 bg-gray-50/50 border-t border-gray-100 flex items-center justify-end">
+                            <div class="p-3 bg-slate-50 border-t border-slate-200 flex items-center justify-end">
                                 <button type="submit"
-                                    class="w-full sm:w-auto bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold px-5 py-2.5 rounded-xl transition-all duration-200 shadow-sm hover:shadow flex items-center justify-center gap-2">
+                                    class="w-full sm:w-auto bg-slate-700 hover:bg-slate-800 text-white text-sm font-semibold px-5 py-2.5 rounded-xl transition-all duration-200 shadow-sm hover:shadow flex items-center justify-center gap-2">
                                     Apply
                                 </button>
                             </div>
@@ -107,7 +108,9 @@
                 @endforeach
             </div>
 
-            {{ $jobs->links() }}
+            <div class="pb-10">
+                {{ $jobs->links() }}
+             </div>
         @else
             <div class="flex justify-center">
                 <p class="text-2xl text-gray-500 pt-10">

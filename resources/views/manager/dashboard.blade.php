@@ -52,7 +52,7 @@
                                     @if ($application->resume_path)
                                         <a href="{{ route('applications.resume', $application) }}" target="_blank"
                                             rel="noopener noreferrer"
-                                            class="text-blue-600 hover:text-blue-800 underline">View Resume</a>
+                                            class="text-slate-700 hover:text-slate-800 underline">View Resume</a>
                                     @else
                                         <span class="text-slate-400">No resume</span>
                                     @endif
@@ -65,7 +65,7 @@
                                             @csrf
                                             <div class="flex flex-wrap gap-2">
                                                 <button type="submit" name="action" value="accept"
-                                                    class="rounded-md bg-blue-600 px-3 py-2 text-sm font-semibold text-white hover:bg-blue-700">Accept</button>
+                                                    class="rounded-md bg-slate-700 px-3 py-2 text-sm font-semibold text-white hover:bg-slate-800">Accept</button>
                                                 <button type="submit" name="action" value="reject"
                                                     class="rounded-md bg-orange-600 px-3 py-2 text-sm font-semibold text-white hover:bg-orange-700">Reject</button>
 

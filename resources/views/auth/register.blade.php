@@ -22,9 +22,9 @@
                                 placeholder="Enter Name"
                                 class="block w-full rounded-md bg-white
                                         pl-10 pr-3 py-1.5 text-base
-                                        text-gray-900 outline-1 -outline-offset-1 outline-gray-300
+                                        text-gray-900 outline-1 -outline-offset-1 outline-slate-200
                                         placeholder:text-gray-400 focus:outline-2 focus:-outline-offset-2
-                                        focus:outline-indigo-600 sm:text-sm/6" />
+                                        focus:outline-slate-700 sm:text-sm/6" />
                         </div>
 
                     </div>
@@ -46,9 +46,9 @@
                                 placeholder="Enter Email"
                                 class="block w-full rounded-md bg-white
                                         pl-10 pr-3 py-1.5 text-base
-                                        text-gray-900 outline-1 -outline-offset-1 outline-gray-300
+                                        text-gray-900 outline-1 -outline-offset-1 outline-slate-200
                                         placeholder:text-gray-400 focus:outline-2 focus:-outline-offset-2
-                                        focus:outline-indigo-600 sm:text-sm/6" />
+                                        focus:outline-slate-700 sm:text-sm/6" />
                         </div>
                     </div>
                     @error('email')
@@ -64,7 +64,7 @@
                         <div class="relative w-full flex items-center">
                             <i class="pi pi-lock absolute left-3 text-gray-400"></i>
                             <input id="password" type="password" name="password" placeholder="Enter Password"
-                                class="block w-full rounded-md bg-white pl-10 pr-10 py-1.5 text-base text-gray-900 outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline-2 focus:-outline-offset-2 focus:outline-indigo-600 sm:text-sm/6" />
+                                class="block w-full rounded-md bg-white pl-10 pr-10 py-1.5 text-base text-gray-900 outline-1 -outline-offset-1 outline-slate-200 placeholder:text-gray-400 focus:outline-2 focus:-outline-offset-2 focus:outline-slate-700 sm:text-sm/6" />
                             <span class="absolute right-3 cursor-pointer text-gray-400 hover:text-gray-600"
                                 onclick="togglePasswordVisibility('password', 'toggle-eye-password')">
                                 <i id="toggle-eye-password" class="pi pi-eye"></i>
@@ -85,7 +85,7 @@
                             <i class="pi pi-lock absolute left-3 text-gray-400"></i>
                             <input id="password_confirmation" type="password" name="password_confirmation"
                                 placeholder="Enter Confirm Password"
-                                class="block w-full rounded-md bg-white pl-10 pr-10 py-1.5 text-base text-gray-900 outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline-2 focus:-outline-offset-2 focus:outline-indigo-600 sm:text-sm/6" />
+                                class="block w-full rounded-md bg-white pl-10 pr-10 py-1.5 text-base text-gray-900 outline-1 -outline-offset-1 outline-slate-200 placeholder:text-gray-400 focus:outline-2 focus:-outline-offset-2 focus:outline-slate-700 sm:text-sm/6" />
                             <span class="absolute right-3 cursor-pointer text-gray-400 hover:text-gray-600"
                                 onclick="togglePasswordVisibility('password_confirmation', 'toggle-eye-confirm')">
                                 <i id="toggle-eye-confirm" class="pi pi-eye"></i>
@@ -106,7 +106,7 @@
                     <fieldset class="mt-2 space-y-4">
                         <div class="flex items-center">
                             <input id="employee" name="role" type="radio" value="employee"
-                                @checked(old('role') == 'employee') class="role-radio h-4 w-4 border-gray-300 text-indigo-600">
+                                @checked(old('role') == 'employee') class="role-radio h-4 w-4 border-slate-200 text-slate-700">
                             <label for="employee" class="ml-3 text-sm font-medium text-gray-700">
                                 Employee
                             </label>
@@ -114,7 +114,7 @@
 
                         <div class="flex items-center">
                             <input id="HR" name="role" type="radio" value="HR"
-                                @checked(old('role') == 'HR') class="role-radio h-4 w-4 border-gray-300 text-indigo-600">
+                                @checked(old('role') == 'HR') class="role-radio h-4 w-4 border-slate-200 text-slate-700">
                             <label for="HR" class="ml-3 text-sm font-medium text-gray-700">
                                 HR
                             </label>
@@ -122,7 +122,7 @@
 
                         <div class="flex items-center">
                             <input id="Manager" name="role" type="radio" value="Manager"
-                                @checked(old('role') == 'Manager') class="role-radio h-4 w-4 border-gray-300 text-indigo-600">
+                                @checked(old('role') == 'Manager') class="role-radio h-4 w-4 border-slate-200 text-slate-700">
                             <label for="Manager" class="ml-3 text-sm font-medium text-gray-700">
                                 Manager
                             </label>
@@ -130,7 +130,7 @@
 
                         <div class="flex items-center">
                             <input id="Owner" name="role" type="radio" value="Owner"
-                                @checked(old('role') == 'Owner') class="role-radio h-4 w-4 border-gray-300 text-indigo-600">
+                                @checked(old('role') == 'Owner') class="role-radio h-4 w-4 border-slate-200 text-slate-700">
                             <label for="Owner" class="ml-3 text-sm font-medium text-gray-700">
                                 Owner
                             </label>
@@ -150,7 +150,7 @@
                     </label>
 
                     <div class="mt-2">
-                        <select id="company_id" name="company_id" class="block w-full rounded-md border-gray-300">
+                        <select id="company_id" name="company_id" class="block w-full rounded-md border-slate-200 bg-white">
 
                             <option value="">Select Company</option>
 
@@ -178,14 +178,14 @@
 
                 <div>
                     <button type="submit"
-                        class="flex w-full justify-center rounded-md bg-indigo-600 px-3 py-1.5 text-sm/6 font-semibold text-white shadow-xs hover:bg-indigo-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">Register</button>
+                        class="flex w-full justify-center rounded-md bg-slate-700 px-3 py-1.5 text-sm/6 font-semibold text-white shadow-xs hover:bg-slate-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-700">Register</button>
                 </div>
             </form>
 
 
             <p class="mt-10 text-center text-sm/6 text-gray-500">
                 Already have account?
-                <a href="{{ route('auth.login') }}" class="font-semibold text-indigo-600 hover:text-indigo-500">Sign
+                <a href="{{ route('auth.login') }}" class="font-semibold text-slate-700 hover:text-slate-800">Sign
                     in</a>
             </p>
         </div>
