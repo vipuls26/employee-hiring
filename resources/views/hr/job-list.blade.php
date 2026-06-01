@@ -6,7 +6,7 @@
         <div class="overflow-x-auto shadow-md rounded-lg">
             @if ($jobs->isNotEmpty())
                 <table class="w-full text-sm text-left text-gray-500">
-                    <thead class="text-xs text-gray-700 uppercase bg-gray-50">
+                    <thead class="text-xs text-gray-700 uppercase bg-slate-50">
                         <tr>
                             <th scope="col" class="px-6 py-3">Job Name</th>
                             <th scope="col" class="px-6 py-3">Salary</th>
@@ -17,7 +17,7 @@
                     </thead>
                     <tbody>
                         @foreach ($jobs as $job)
-                            <tr class="bg-white border-b hover:bg-gray-50">
+                            <tr class="bg-white border-b border-slate-200 hover:bg-slate-50">
                                 <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">
                                     {{ $job->name }}
                                 </td>
@@ -37,7 +37,7 @@
                                 </td>
                                 <td class="px-6 py-4">
                                     <a href="{{ route('hr.job.edit', $job->id) }}"
-                                        class="inline-flex items-center px-3 py-1 mr-2 text-sm font-medium text-white bg-blue-600 rounded hover:bg-blue-700">
+                                        class="inline-flex items-center px-3 py-1 mr-2 text-sm font-medium text-white bg-slate-700 rounded hover:bg-slate-800">
                                         Edit
                                     </a>
                                     <form method="POST" action="{{ route('hr.job.delete', $job->id) }}"
@@ -58,7 +58,7 @@
             @else
                 <div class="p-4 text-center text-gray-500">
                     No job posts found.
-                    <a href={{ route('hr.showForm') }} class="bg-indigo-600 text-white p-2 rounded-3xl ">Add Job</a>
+                    <a href={{ route('hr.showForm') }} class="bg-slate-700 text-white p-2 rounded-3xl hover:bg-slate-800">Add Job</a>
                 </div>
             @endif
         </div>

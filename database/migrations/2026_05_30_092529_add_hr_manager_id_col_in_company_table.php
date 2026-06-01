@@ -12,10 +12,8 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('company', function (Blueprint $table) {
-            Schema::table('company', function (Blueprint $table) {
-                $table->foreignId('hr_id')->nullable()->constrained('users');
-                $table->foreignId('manager_id')->nullable()->constrained('users');
-            });
+            $table->foreignId('hr_id')->nullable()->constrained('users');
+            $table->foreignId('manager_id')->nullable()->constrained('users');
         });
     }
 
@@ -25,8 +23,9 @@ return new class extends Migration
     public function down(): void
     {
         Schema::table('company', function (Blueprint $table) {
-            $table->dropColumn('hr_id');
-            $table->dropColumn('manager_id');
+            // Drop foreign keys before columns so rollback succeeds on MySQL.
+            $table->dropConstrainedForeignId('hr_id');
+            $table->dropConstrainedForeignId('manager_id');
         });
     }
 };

@@ -3,11 +3,11 @@
     <x-header />
 
     <div class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-        <div class="overflow-hidden border border-gray-200 shadow sm:rounded-lg">
+        <div class="overflow-hidden border border-slate-200 shadow sm:rounded-lg">
 
             @if ($applications->isNotEmpty())
-                <table class="min-w-full divide-y divide-gray-200 table-auto border-2">
-                    <thead class="bg-gray-50">
+                <table class="min-w-full divide-y divide-slate-200 table-auto border-2 border-slate-200">
+                    <thead class="bg-slate-50">
                         <tr>
                             <th scope="col"
                                 class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
@@ -29,9 +29,9 @@
                                 Applied on</th>
                         </tr>
                     </thead>
-                    <tbody class="bg-white divide-y divide-gray-200">
+                    <tbody class="bg-white divide-y divide-slate-200">
                         @foreach ($applications as $application)
-                            <tr class="hover:bg-gray-50 transition-colors duration-200">
+                            <tr class="hover:bg-slate-50 transition-colors duration-200">
                                 <td class="px-6 py-4 text-sm font-medium text-gray-900">
                                     {{ $application->job->name }}
                                 </td>
@@ -44,7 +44,7 @@
 
                                         @case('hr_approved')
                                             <span
-                                                class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-blue-100 text-blue-800">HR
+                                                class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-slate-100 text-slate-700">HR
                                                 Approved</span>
                                         @break
 
@@ -56,7 +56,7 @@
 
                                         @case('manager_approved')
                                             <span
-                                                class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-indigo-100 text-indigo-800">Manager
+                                                class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-slate-100 text-slate-700">Manager
                                                 Approved</span>
                                         @break
 
@@ -98,7 +98,7 @@
                     </tbody>
                 </table>
             @else
-                <div class="flex justify-center p-10 bg-gray-200">
+                <div class="flex justify-center p-10 bg-slate-50">
                     <p class="text-gray-500 text-2xl"> No job application found apply
                         <a href={{ route('employee.dashboard') }} class="text-gray-900">
                             here

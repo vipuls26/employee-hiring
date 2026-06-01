@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('job_applications', function (Blueprint $table) {
             $table->id();
-            $table->string('name', 20);
+            $table->string('name', 30);
             $table->decimal('salary', 10, 2);
             $table->enum('status', ['active', 'inActive'])->default('active');
             $table->enum('type', ['part-time', 'full-time', 'hybrid', 'internship'])->default('internship');

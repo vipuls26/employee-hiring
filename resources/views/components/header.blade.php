@@ -1,6 +1,6 @@
 <div>
     @if (auth()->user()->role->role === 'employee')
-        <header class="bg-gray-900">
+        <header class="bg-slate-700">
             <nav aria-label="Global" class="mx-auto flex max-w-7xl items-center justify-between p-6 lg:px-8">
                 <div class="flex lg:flex-1">
                     <a href={{ route('employee.dashboard') }}>
@@ -40,7 +40,7 @@
                 <dialog id="mobile-menu" class="backdrop:bg-transparent lg:hidden">
                     <div tabindex="0" class="fixed inset-0 focus:outline-none">
                         <el-dialog-panel
-                            class="fixed inset-y-0 right-0 z-50 w-full overflow-y-auto bg-gray-900 p-6 sm:max-w-sm sm:ring-1 sm:ring-gray-100/10">
+                            class="fixed inset-y-0 right-0 z-50 w-full overflow-y-auto bg-slate-700 p-6 sm:max-w-sm sm:ring-1 sm:ring-slate-200/20">
                             <div class="flex items-center justify-between">
 
                                 <button type="button" command="close" commandfor="mobile-menu"
@@ -69,7 +69,7 @@
                                     </div>
                                     <div class="py-6">
                                         <a href="{{ route('auth.logout') }}"
-                                            class="-mx-3 block rounded-lg px-3 py-2.5 text-base/7 font-semibold text-white hover:bg-white/5">Log
+                                            class="-mx-3 block rounded-lg px-3 py-2.5 text-base/7 font-semibold text-white hover:bg-slate-800">Log
                                             out</a>
                                     </div>
                                 </div>
@@ -80,7 +80,7 @@
             </el-dialog>
         </header>
     @elseif(auth()->user()->role->role === 'HR')
-        <header class="bg-gray-900">
+        <header class="bg-slate-700">
             <nav aria-label="Global" class="mx-auto flex max-w-7xl items-center justify-between p-6 lg:px-8">
                 <div class="flex lg:flex-1">
                     <a href={{ route('hr.dashboard') }}>
@@ -111,7 +111,7 @@
                 <dialog id="mobile-menu" class="backdrop:bg-transparent lg:hidden">
                     <div tabindex="0" class="fixed inset-0 focus:outline-none">
                         <el-dialog-panel
-                            class="fixed inset-y-0 right-0 z-50 w-full overflow-y-auto bg-gray-900 p-6 sm:max-w-sm sm:ring-1 sm:ring-gray-100/10">
+                            class="fixed inset-y-0 right-0 z-50 w-full overflow-y-auto bg-slate-700 p-6 sm:max-w-sm sm:ring-1 sm:ring-slate-200/20">
                             <div class="flex items-center justify-between">
 
                                 <button type="button" command="close" commandfor="mobile-menu"
@@ -129,16 +129,16 @@
                                     <div class="space-y-2 py-6">
 
                                         <a href="{{ route('hr.showForm') }}"
-                                            class="-mx-3 block rounded-lg px-3 py-2 text-base/7 font-semibold text-white hover:bg-white/5">Add
+                                            class="-mx-3 block rounded-lg px-3 py-2 text-base/7 font-semibold text-white hover:bg-slate-800">Add
                                             Job</a>
 
                                         <a href="{{ route('hr.jobList') }}"
-                                            class="-mx-3 block rounded-lg px-3 py-2 text-base/7 font-semibold text-white hover:bg-white/5">Job
+                                            class="-mx-3 block rounded-lg px-3 py-2 text-base/7 font-semibold text-white hover:bg-slate-800">Job
                                             List</a>
                                     </div>
                                     <div class="py-6">
                                         <a href="{{ route('auth.logout') }}"
-                                            class="-mx-3 block rounded-lg px-3 py-2.5 text-base/7 font-semibold text-white hover:bg-white/5">Log
+                                            class="-mx-3 block rounded-lg px-3 py-2.5 text-base/7 font-semibold text-white hover:bg-slate-800">Log
                                             out</a>
                                     </div>
                                 </div>
@@ -149,7 +149,7 @@
             </el-dialog>
         </header>
     @elseif(auth()->user()->role->role === 'Manager')
-        <header class="bg-gray-900">
+        <header class="bg-slate-700">
             <nav aria-label="Global" class="mx-auto flex max-w-7xl items-center justify-between p-6 lg:px-8">
                 <div class="flex lg:flex-1">
                     <a href={{ route('manager.dashboard') }}>
@@ -176,7 +176,7 @@
                 <dialog id="mobile-menu" class="backdrop:bg-transparent lg:hidden">
                     <div tabindex="0" class="fixed inset-0 focus:outline-none">
                         <el-dialog-panel
-                            class="fixed inset-y-0 right-0 z-50 w-full overflow-y-auto bg-gray-900 p-6 sm:max-w-sm sm:ring-1 sm:ring-gray-100/10">
+                            class="fixed inset-y-0 right-0 z-50 w-full overflow-y-auto bg-slate-700 p-6 sm:max-w-sm sm:ring-1 sm:ring-slate-200/20">
                             <div class="flex items-center justify-between">
 
                                 <button type="button" command="close" commandfor="mobile-menu"
@@ -193,7 +193,7 @@
                                 <div class="-my-6 divide-y divide-white/10">
                                     <div class="py-6">
                                         <a href="{{ route('auth.logout') }}"
-                                            class="-mx-3 block rounded-lg px-3 py-2.5 text-base/7 font-semibold text-white hover:bg-white/5">Log
+                                            class="-mx-3 block rounded-lg px-3 py-2.5 text-base/7 font-semibold text-white hover:bg-slate-800">Log
                                             out</a>
                                     </div>
                                 </div>
@@ -204,7 +204,7 @@
             </el-dialog>
         </header>
     @elseif(auth()->user()->role->role === 'Owner')
-        <header class="bg-gray-900">
+        <header class="bg-slate-700">
             <nav aria-label="Global" class="mx-auto flex max-w-7xl items-center justify-between p-6 lg:px-8">
                 <div class="flex lg:flex-1">
                     <a href={{ route('owner.dashboard') }}>
@@ -242,7 +242,7 @@
                 <dialog id="mobile-menu" class="backdrop:bg-transparent lg:hidden">
                     <div tabindex="0" class="fixed inset-0 focus:outline-none">
                         <el-dialog-panel
-                            class="fixed inset-y-0 right-0 z-50 w-full overflow-y-auto bg-gray-900 p-6 sm:max-w-sm sm:ring-1 sm:ring-gray-100/10">
+                            class="fixed inset-y-0 right-0 z-50 w-full overflow-y-auto bg-slate-700 p-6 sm:max-w-sm sm:ring-1 sm:ring-slate-200/20">
                             <div class="flex items-center justify-between">
 
                                 <button type="button" command="close" commandfor="mobile-menu"
@@ -268,7 +268,7 @@
                                     </div>
                                     <div class="py-6">
                                         <a href="{{ route('auth.logout') }}"
-                                            class="-mx-3 block rounded-lg px-3 py-2.5 text-base/7 font-semibold text-white hover:bg-white/5">Log
+                                            class="-mx-3 block rounded-lg px-3 py-2.5 text-base/7 font-semibold text-white hover:bg-slate-800">Log
                                             out</a>
                                     </div>
                                 </div>

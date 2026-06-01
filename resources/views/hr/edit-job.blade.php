@@ -2,8 +2,8 @@
 
     <x-header />
 
-    <div class="flex items-center justify-center bg-gray-50 px-4 py-12 sm:px-6 lg:px-8">
-        <div class="w-full max-w-md space-y-8 bg-white p-8 rounded-xl shadow-md border border-gray-100">
+    <div class="flex items-center justify-center bg-slate-50 px-4 py-12 sm:px-6 lg:px-8">
+        <div class="w-full max-w-md space-y-8 bg-white p-8 rounded-xl shadow-md border border-slate-200">
             <div>
                 <h2 class="text-center text-3xl font-bold tracking-tight text-gray-900">Edit Job</h2>
             </div>
@@ -24,7 +24,7 @@
                             <input id="name" type="text" name="name" value="{{ old('name', $job->name ?? '') }}"
                                 placeholder="Enter Job Name"
                                 class="block w-full rounded-md border-0 bg-white
-                                pl-10 py-1.5 px-3 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm" />
+                                pl-10 py-1.5 px-3 text-gray-900 shadow-sm ring-1 ring-inset ring-slate-200 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-slate-700 sm:text-sm" />
                         </div>
                     </div>
                     @error('name')
@@ -43,8 +43,8 @@
                                 value="{{ old('salary', $job->salary ?? '') }}" placeholder="Enter Salary"
                                 class="block w-full rounded-md border-0 bg-white
                                 pl-10 py-1.5 px-3 text-gray-900 shadow-sm
-                                ring-1 ring-inset ring-gray-300 placeholder:text-gray-400
-                                focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm" />
+                                ring-1 ring-inset ring-slate-200 placeholder:text-gray-400
+                                focus:ring-2 focus:ring-inset focus:ring-slate-700 sm:text-sm" />
                         </div>
                     </div>
                     @error('salary')
@@ -57,7 +57,7 @@
                             class="text-red-600">*</span></label>
                     <div class="mt-1">
                         <select id="type" name="type"
-                            class="block w-full rounded-md border-0 bg-white py-1.5 px-3 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm">
+                            class="block w-full rounded-md border-0 bg-white py-1.5 px-3 text-gray-900 shadow-sm ring-1 ring-inset ring-slate-200 focus:ring-2 focus:ring-inset focus:ring-slate-700 sm:text-sm">
                             <option value="full-time"
                                 {{ (old('type') ?? ($job->type ?? '')) == 'full-time' ? 'selected' : '' }}>Full-time
                             </option>
@@ -82,7 +82,7 @@
                             class="text-red-600">*</span></label>
                     <div class="mt-1">
                         <select id="status" name="status"
-                            class="block w-full rounded-md border-0 bg-white py-1.5 px-3 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm">
+                            class="block w-full rounded-md border-0 bg-white py-1.5 px-3 text-gray-900 shadow-sm ring-1 ring-inset ring-slate-200 focus:ring-2 focus:ring-inset focus:ring-slate-700 sm:text-sm">
                             <option value="active"
                                 {{ (old('status') ?? ($job->status ?? '')) == 'active' ? 'selected' : '' }}>Active
                             </option>
@@ -99,7 +99,7 @@
 
                 <div class="pt-2">
                     <button type="submit"
-                        class="flex w-full justify-center rounded-md bg-indigo-600 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-indigo-500 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">Update
+                        class="flex w-full justify-center rounded-md bg-slate-700 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-slate-800 focus-visible:outline-offset-2 focus-visible:outline-slate-700">Update
                         job</button>
                 </div>
             </form>
