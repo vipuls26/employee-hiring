@@ -12,54 +12,10 @@ use Illuminate\Support\Facades\Auth;
 class EmployeeController extends Controller
 {
     // fetch active job and display on employee dashbaord
-    public function index(Request $request)
+    public function index()
     {
-        $search = trim((string) $request->query('search'));
-        $type = $request->query('type');
-        $company = $request->query('company');
-
-        // Build one base query so job list and filter dropdowns stay in sync.
-        $availableJobs = JobApplication::with('company')
-            ->where('status', 'active')
-            ->whereDoesntHave('applications', function ($query) {
-                $query->where('user_id', Auth::id());
-            });
-
-        if ($search !== '') {
-            $availableJobs->where(function ($query) use ($search) {
-                $query->where('name', 'like', '%' . $search . '%')
-                    ->orWhereHas('company', function ($companyQuery) use ($search) {
-                        $companyQuery->where('name', 'like', '%' . $search . '%')
-                            ->orWhere('location', 'like', '%' . $search . '%');
-                    });
-            });
-        }
-
-        if (!blank($type)) {
-            $availableJobs->where('type', $type);
-        }
-
-        if (!blank($company)) {
-            $availableJobs->where('company_id', $company);
-        }
-
-        $jobs = (clone $availableJobs)
-            ->latest()
-            ->paginate(3)
-            ->withQueryString();
-
-        // Keep filter choices simple and only show active companies/types.
-        $jobTypes = JobApplication::where('status', 'active')
-            ->select('type')
-            ->distinct()
-            ->orderBy('type')
-            ->pluck('type');
-
-        $companies = Company::whereIn('id', JobApplication::where('status', 'active')->select('company_id'))
-            ->orderBy('name')
-            ->get(['id', 'name']);
-
-        return view('employee.dashboard', compact('jobs', 'jobTypes', 'companies', 'search', 'type', 'company'));
+        $jobs = JobApplication::where('status','active')->paginate(3);
+        return view('employee.dashboard', compact('jobs'));
     }
 
     // apply for job

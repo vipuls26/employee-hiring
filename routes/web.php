@@ -5,7 +5,6 @@ use App\Http\Controllers\EmployeeController;
 use App\Http\Controllers\HRController;
 use App\Http\Controllers\ManagerController;
 use App\Http\Controllers\OwnerController;
-use App\Http\Middleware\CheckUserRole;
 use Illuminate\Support\Facades\Route;
 
 // login
