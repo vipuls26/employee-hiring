@@ -20,7 +20,7 @@ class JobApplicationSeeder extends Seeder
             ['company' => 'Google', 'name' => 'QA Tester', 'salary' => 9000, 'status' => 'active', 'type' => 'hybrid'],
             ['company' => 'Amazon', 'name' => 'Data Analyst', 'salary' => 12000, 'status' => 'active', 'type' => 'hybrid'],
             ['company' => 'Amazon', 'name' => 'Business Development Executive', 'salary' => 17000, 'status' => 'active', 'type' => 'full-time'],
-            ['company' => 'Amazon', 'name' => 'Warehouse Coordinator', 'salary' => 8500, 'status' => 'inActive', 'type' => 'full-time'],
+            ['company' => 'Amazon', 'name' => 'Warehouse Coordinator', 'salary' => 8500, 'status' => 'active', 'type' => 'full-time'],
             ['company' => 'Infosys', 'name' => 'Frontend Intern', 'salary' => 7000, 'status' => 'active', 'type' => 'internship'],
             ['company' => 'Infosys', 'name' => 'Support Engineer', 'salary' => 11000, 'status' => 'active', 'type' => 'full-time'],
             ['company' => 'Infosys', 'name' => 'Backend Developer', 'salary' => 14000, 'status' => 'active', 'type' => 'hybrid'],
