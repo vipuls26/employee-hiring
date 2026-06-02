@@ -16,7 +16,7 @@ class SendMail extends Mailable implements ShouldQueue
 
     public $tries = 3;
     public $backoff = 60;
-    
+
 
     public function __construct(
         public Application $application,
@@ -24,7 +24,9 @@ class SendMail extends Mailable implements ShouldQueue
         public string $action,
         public ?string $reason,
         public string $reviewerName,
-    ) {}
+    ) {
+        $this->onQueue('high');
+    }
 
     public function envelope(): Envelope
     {
