@@ -5,6 +5,7 @@ use App\Http\Controllers\EmployeeController;
 use App\Http\Controllers\HRController;
 use App\Http\Controllers\ManagerController;
 use App\Http\Controllers\OwnerController;
+use Illuminate\Support\Facades\Redis;
 use Illuminate\Support\Facades\Route;
 
 // login
@@ -78,4 +79,14 @@ Route::prefix('/owner')->middleware('role:Owner')->group(function () {
 
     // owner accept/reject route
     Route::post('/applications/{application}/decision', [OwnerController::class, 'applicationStatus'])->name('owner.applications.applicationStatus');
+});
+
+
+
+// redis route
+
+Route::get('/redis-test', function () {
+    Redis::set('name', 'Laravel');
+
+    return Redis::get('name');
 });
