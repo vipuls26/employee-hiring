@@ -9,8 +9,7 @@
                 @foreach ($jobs as $job)
                     <form action="{{ route('employee.apply', $job->id) }}" method="POST">
                         @csrf
-                        <div
-                            class="group bg-white rounded-2xl shadow-sm border-2 border-slate-200 flex flex-col h-full">
+                        <div class="group bg-white rounded-2xl shadow-sm border-2 border-slate-200 flex flex-col h-full">
 
                             {{-- job + salary --}}
                             <div class="p-6 flex-grow:1">
@@ -63,11 +62,11 @@
 
             <div class="pb-10">
                 {{ $jobs->links() }}
-             </div>
+            </div>
         @else
             <div class="flex justify-center">
                 <p class="text-2xl text-gray-500 pt-10">
-                    {{ request()->hasAny(['search', 'type', 'company']) ? 'No jobs match your current search and filters.' : 'No recent job posts found.' }}
+                    No recent job posts found.
                 </p>
             </div>
         @endif
