@@ -11,9 +11,27 @@ use Illuminate\Support\Facades\Auth;
 
 class AuthController extends Controller
 {
+
+    private function dashboardRoute(string $roleName): string
+    {
+        // getting route based on logged-in user
+        $routes = [
+            'Owner' => 'owner.dashboard',
+            'Manager' => 'manager.dashboard',
+            'HR' => 'hr.dashboard',
+        ];
+
+        return $routes[$roleName] ?? 'employee.dashboard';
+    }
+
     // show register form
     public function register()
     {
+        if (Auth::check()) {
+            $route = $this->dashboardRoute(Auth::user()->role->role);
+            return redirect()->route($route);
+        }
+
         // fetch company where hr_id is null
         $hrCompanies = Company::whereNull('hr_id')
             ->orderBy('name')
@@ -70,6 +88,11 @@ class AuthController extends Controller
     // show login page
     public function showLogin()
     {
+        if (Auth::check()) {
+            $route = $this->dashboardRoute(Auth::user()->role->role);
+            return redirect()->route($route);
+        }
+
         return view('auth.login');
     }
 
