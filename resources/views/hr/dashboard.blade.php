@@ -15,7 +15,8 @@
                                 Applicant</th>
                             <th class="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-slate-500">
                                 Job</th>
-                            <th class="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-slate-500">
+                            <th
+                                class="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-slate-500">
                                 Company</th>
                             <th
                                 class="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-slate-500">
@@ -83,6 +84,12 @@
                         @endforelse
                     </tbody>
                 </table>
+
+                <div class="p-10">
+                    <div class="text-white pb-10">
+                        {{ $applications->links() }}
+                    </div>
+                </div>
             </div>
         </div>
     </div>

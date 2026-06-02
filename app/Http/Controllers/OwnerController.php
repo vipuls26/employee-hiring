@@ -23,7 +23,7 @@ class OwnerController extends Controller
             ->where('overall_status', 'manager_approved')
             ->whereRelation('job', 'company_id', $company?->id)
             ->latest()
-            ->get();
+            ->paginate(5);
 
         return view('owner.dashboard', compact('applications'));
     }
@@ -76,7 +76,7 @@ class OwnerController extends Controller
         ]);
 
         // send email
-        Mail::to($application->employee_email)->send(new SendMail(
+        Mail::to($application->employee_email)->queue(new SendMail(
             application: $application,
             stage: 'owner',
             action: $validated['action'],

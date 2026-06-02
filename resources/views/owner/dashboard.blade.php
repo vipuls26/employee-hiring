@@ -34,56 +34,62 @@
                                 {{-- job  --}}
                                 <td class="px-4 py-4 text-sm text-slate-700">
                                     <div>{{ $application->job?->name }}</div>
-                                    </div>
-                                </td>
+            </div>
+            </td>
 
-                                {{-- overall status --}}
-                                <td class="px-4 py-4">
-                                    <span
-                                        class="inline-flex rounded-full px-3 py-1 text-xs font-semibold {{ $statusColors[$application->overall_status] ?? 'bg-slate-100 text-slate-700' }}">
-                                        {{ $application->overall_status }}
-                                    </span>
-                                </td>
+            {{-- overall status --}}
+            <td class="px-4 py-4">
+                <span
+                    class="inline-flex rounded-full px-3 py-1 text-xs font-semibold {{ $statusColors[$application->overall_status] ?? 'bg-slate-100 text-slate-700' }}">
+                    {{ $application->overall_status }}
+                </span>
+            </td>
 
-                                {{-- resume --}}
-                                <td class="px-4 py-4 text-sm text-slate-600">
-                                    @if ($application->resume_path)
-                                        <a href="{{ route('applications.resume', $application) }}" target="_blank"
-                                            rel="noopener noreferrer"
-                                            class="text-slate-700 hover:text-slate-800 underline">View Resume</a>
-                                    @else
-                                        <span class="text-slate-400">No resume</span>
-                                    @endif
-                                </td>
-                                {{-- action --}}
-                                <td class="px-4 py-4">
-                                    @if ($application->overall_status === 'manager_approved')
-                                        <form action="{{ route('owner.applications.applicationStatus', $application) }}"
-                                            method="POST" class="space-y-2">
-                                            @csrf
+            {{-- resume --}}
+            <td class="px-4 py-4 text-sm text-slate-600">
+                @if ($application->resume_path)
+                    <a href="{{ route('applications.resume', $application) }}" target="_blank" rel="noopener noreferrer"
+                        class="text-slate-700 hover:text-slate-800 underline">View Resume</a>
+                @else
+                    <span class="text-slate-400">No resume</span>
+                @endif
+            </td>
+            {{-- action --}}
+            <td class="px-4 py-4">
+                @if ($application->overall_status === 'manager_approved')
+                    <form action="{{ route('owner.applications.applicationStatus', $application) }}" method="POST"
+                        class="space-y-2">
+                        @csrf
 
-                                            <div class="flex flex-wrap gap-2">
-                                                <button type="submit" name="action" value="accept"
-                                                    class="rounded-md bg-emerald-600 px-3 py-2 text-sm font-semibold text-white hover:bg-emerald-700">Accept</button>
-                                                <button type="submit" name="action" value="reject"
-                                                    class="rounded-md bg-rose-600 px-3 py-2 text-sm font-semibold text-white hover:bg-rose-700">Reject</button>
-                                            </div>
+                        <div class="flex flex-wrap gap-2">
+                            <button type="submit" name="action" value="accept"
+                                class="rounded-md bg-emerald-600 px-3 py-2 text-sm font-semibold text-white hover:bg-emerald-700">Accept</button>
+                            <button type="submit" name="action" value="reject"
+                                class="rounded-md bg-rose-600 px-3 py-2 text-sm font-semibold text-white hover:bg-rose-700">Reject</button>
+                        </div>
 
-                                            <textarea name="reason" rows="2" class="w-full rounded-md border border-slate-300 px-3 py-2 text-sm" placeholder="Add rejection reason if rejecting"></textarea>
+                        <textarea name="reason" rows="2" class="w-full rounded-md border border-slate-300 px-3 py-2 text-sm"
+                            placeholder="Add rejection reason if rejecting"></textarea>
 
-                                        </form>
-                                    @endif
-                                </td>
-                            </tr>
-                        @empty
-                            <tr>
-                                <td colspan="6" class="px-4 py-10 text-center text-sm text-slate-500">No applications review.</td>
-                            </tr>
-                        @endforelse
-                    </tbody>
-                </table>
+                    </form>
+                @endif
+            </td>
+            </tr>
+        @empty
+            <tr>
+                <td colspan="6" class="px-4 py-10 text-center text-sm text-slate-500">No applications review.</td>
+            </tr>
+            @endforelse
+            </tbody>
+            </table>
+
+            <div class="p-10">
+                <div class="text-white pb-10">
+                    {{ $applications->links() }}
+                </div>
             </div>
         </div>
+    </div>
     </div>
 
     <x-footer />
