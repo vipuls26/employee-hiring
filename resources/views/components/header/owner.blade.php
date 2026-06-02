@@ -34,7 +34,8 @@
         </el-popover-group>
 
         <div class="hidden lg:flex lg:flex-1 lg:justify-end">
-            <a href="{{ route('auth.logout') }}" class="text-sm/6 font-semibold text-white transition-colors hover:text-slate-300">
+            <a href="{{ route('auth.logout') }}"
+                class="text-sm/6 font-semibold text-white transition-colors hover:text-slate-300">
                 Log out
             </a>
         </div>

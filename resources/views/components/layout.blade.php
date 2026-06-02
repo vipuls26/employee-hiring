@@ -1,5 +1,5 @@
 @props([
-    'title' => 'Employee Hiring'
+    'title' => 'Employee Hiring',
 ])
 
 <!DOCTYPE html>

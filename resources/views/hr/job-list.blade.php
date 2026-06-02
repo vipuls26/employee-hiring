@@ -58,7 +58,8 @@
             @else
                 <div class="p-4 text-center text-gray-500">
                     No job posts found.
-                    <a href={{ route('hr.showForm') }} class="bg-slate-700 text-white p-2 rounded-3xl hover:bg-slate-800">Add Job</a>
+                    <a href={{ route('hr.showForm') }}
+                        class="bg-slate-700 text-white p-2 rounded-3xl hover:bg-slate-800">Add Job</a>
                 </div>
             @endif
         </div>

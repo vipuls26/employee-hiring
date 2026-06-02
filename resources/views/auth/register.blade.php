@@ -150,7 +150,8 @@
                     </label>
 
                     <div class="mt-2">
-                        <select id="company_id" name="company_id" class="block w-full rounded-md border-slate-200 bg-white">
+                        <select id="company_id" name="company_id"
+                            class="block w-full rounded-md border-slate-200 bg-white">
 
                             <option value="">Select Company</option>
 

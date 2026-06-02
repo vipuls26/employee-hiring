@@ -21,8 +21,8 @@
                     <div class="mt-2">
                         <div class="relative w-full">
                             <i class="pi pi-briefcase absolute p-2.5 text-gray-400"></i>
-                            <input id="name" type="text" name="name" value="{{ old('name', $job->name ?? '') }}"
-                                placeholder="Enter Job Name"
+                            <input id="name" type="text" name="name"
+                                value="{{ old('name', $job->name ?? '') }}" placeholder="Enter Job Name"
                                 class="block w-full rounded-md border-0 bg-white
                                 pl-10 py-1.5 px-3 text-gray-900 shadow-sm ring-1 ring-inset ring-slate-200 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-slate-700 sm:text-sm" />
                         </div>
