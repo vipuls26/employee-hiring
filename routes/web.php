@@ -35,6 +35,13 @@ Route::prefix('/employee')->middleware('role:employee')->group(function () {
 
     // view application status
     Route::get('/view-application-status', [EmployeeController::class, 'viewApplicationStatus'])->name('employee.jobStatus');
+
+    // add skill
+    Route::get('/add-skills', [EmployeeController::class, 'addSkillForm'])
+        ->name('employee.addSkill');
+
+    Route::post('/add-skills', [EmployeeController::class, 'storeSkill'])
+        ->name('employee.skillStore');
 });
 
 // view resume
@@ -84,9 +91,7 @@ Route::prefix('/owner')->middleware('role:Owner')->group(function () {
 
 
 // redis route
-
 Route::get('/redis-test', function () {
     Redis::set('name', 'Laravel');
-
     return Redis::get('name');
 });

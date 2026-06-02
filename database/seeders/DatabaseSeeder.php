@@ -55,5 +55,9 @@ class DatabaseSeeder extends Seeder
         $this->call([
             JobApplicationSeeder::class,
         ]);
+
+        $this->call([
+            SkillSeeder::class,
+        ]);
     }
 }
