@@ -14,7 +14,13 @@ class EmployeeController extends Controller
     // fetch active job and display on employee dashbaord
     public function index()
     {
-        $jobs = JobApplication::where('status','active')->paginate(3);
+        $jobs = JobApplication::with('company')
+            ->where('status', 'active')
+            ->whereDoesntHave('applications', function ($query) {
+                $query->where('user_id', Auth::id());
+            })
+            ->paginate(3);
+
         return view('employee.dashboard', compact('jobs'));
     }
 

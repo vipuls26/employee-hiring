@@ -25,7 +25,7 @@ class HRController extends Controller
             ->where('overall_status', 'pending')
             ->whereRelation('job', 'company_id', $companyId)
             ->latest()
-            ->get();
+            ->paginate(5);
 
         return view('hr.dashboard', compact('applications'));
     }
@@ -131,7 +131,7 @@ class HRController extends Controller
         ]);
 
         // send email
-        Mail::to($application->employee_email)->send(new SendMail(
+        Mail::to($application->employee_email)->queue(new SendMail(
             application: $application,
             stage: 'hr',
             action: $validated['action'],

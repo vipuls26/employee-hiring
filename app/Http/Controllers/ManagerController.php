@@ -22,7 +22,7 @@ class ManagerController extends Controller
             ->where('overall_status', 'hr_approved')
             ->whereRelation('job', 'company_id', $companyId)
             ->latest()
-            ->get();
+            ->paginate(5);
 
         return view('manager.dashboard', compact('applications'));
     }
@@ -44,7 +44,7 @@ class ManagerController extends Controller
         ]);
 
         // send email
-        Mail::to($application->employee_email)->send(new SendMail(
+        Mail::to($application->employee_email)->queue(new SendMail(
             application: $application,
             stage: 'manager',
             action: $validated['action'],
