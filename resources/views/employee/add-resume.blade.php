@@ -6,7 +6,7 @@
         <div class="mt-10 sm:mx-auto sm:w-full sm:max-w-sm">
             <h1 class="text-2xl font-bold text-gray-900 mb-6">Upload your resume</h1>
             <form action="{{ route('employee.resumeStore') }}" method="POST" enctype="multipart/form-data">
-
+                @csrf
                 {{-- resume --}}
                 <div>
                     <label for="resume" class="block text-sm font-medium text-gray-900">

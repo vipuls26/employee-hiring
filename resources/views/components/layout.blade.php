@@ -16,19 +16,10 @@
 <body>
 
     @if (session('success'))
-        <div
-            class="fixed top-4 right-4 z-50 flex max-w-sm rounded-md border border-green-200 bg-green-50 px-4 py-3 text-sm text-green-700 shadow-lg alert">
+        <div class="fixed top-4 right-4 z-50 flex max-w-sm mb-4 rounded bg-green-100 p-3 text-green-700 alert">
             <span>{{ session('success') }}</span>
         </div>
     @endif
-
-    @if (session('error'))
-        <span
-            class="fixed top-4 right-4 z-50 flex max-w-sm rounded-md border border-green-200 bg-green-50 px-4 py-3 text-sm text-red-500 shadow-lg alert">
-            {{ session('error') }}
-        </span>
-    @endif
-
 
     {{ $slot }}
     <script src="https://cdn.jsdelivr.net/npm/@tailwindplus/elements@1" type="module"></script>

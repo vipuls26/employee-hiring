@@ -12,7 +12,7 @@ class RoleSeeder extends Seeder
      */
     public function run(): void
     {
-        // Use upsert so running the seeder many times does not create duplicates.
+        // insert role in table
         Role::upsert([
             ['role' => 'employee', 'created_at' => now(), 'updated_at' => now()],
             ['role' => 'HR', 'created_at' => now(), 'updated_at' => now()],

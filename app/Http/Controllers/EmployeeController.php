@@ -3,10 +3,10 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\employee\ResumeRequest;
+use App\Http\Requests\skill\SkillRequest;
 use App\Models\Application;
-use App\Models\Company;
 use App\Models\JobApplication;
-use Illuminate\Http\Request;
+use App\Models\Skill;
 use Illuminate\Support\Facades\Auth;
 
 class EmployeeController extends Controller
@@ -111,4 +111,36 @@ class EmployeeController extends Controller
         return view('employee.view-application-status', compact('applications'));
     }
 
+    // show skill form
+    public function addSkillForm()
+    {
+        $employee = Auth::user();
+
+        $employee->load('skills');
+
+        $skills = Skill::all();
+
+        $selectedSkills = $employee->skills
+            ->pluck('id')
+            ->toArray();
+
+        return view('employee.add-skill', compact(
+            'employee',
+            'skills',
+            'selectedSkills'
+        ));
+    }
+
+    public function storeSkill(SkillRequest $request)
+    {
+        $validated = $request->validated();
+
+        $user = Auth::user();
+
+        $user->skills()->sync($validated['skills']);
+
+        return redirect()
+            ->route('employee.addSkill')
+            ->with('success', 'Skills updated successfully.');
+    }
 }

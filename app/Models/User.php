@@ -51,4 +51,11 @@ class User extends Authenticatable
     {
         return $this->hasMany(Application::class);
     }
+
+    public function skills()
+    {
+        // The pivot table uses employee_id instead of the default user_id.
+        return $this->belongsToMany(Skill::class, 'employee_skill', 'employee_id', 'skill_id')
+            ->withTimestamps();
+    }
 }

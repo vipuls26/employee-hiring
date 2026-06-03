@@ -41,6 +41,12 @@
                 class="{{ $navBase }} {{ request()->routeIs('employee.jobStatus') ? $navActive : '' }}">
                 View application status
             </a>
+
+            <a href="{{ route('employee.addSkill') }}"
+                class="{{ $navBase }} {{ request()->routeIs('employee.addSkill') ? $navActive : '' }}">
+                Add Skills
+            </a>
+
         </el-popover-group>
 
         <div class="hidden lg:flex lg:flex-1 lg:justify-end">
@@ -85,6 +91,12 @@
                                 <a href="{{ route('employee.jobStatus') }}"
                                     class="-mx-3 block rounded-lg px-3 py-2 text-base/7 font-semibold text-white hover:bg-slate-800 {{ request()->routeIs('employee.jobStatus') ? 'bg-slate-800' : '' }}">
                                     View application status
+                                </a>
+
+
+                                <a href="{{ route('employee.addSkill') }}"
+                                    class="-mx-3 block rounded-lg px-3 py-2 text-base/7 font-semibold text-white hover:bg-slate-800 {{ request()->routeIs('employee.addSkill') ? 'bg-slate-800' : '' }}">
+                                    Add Skills
                                 </a>
                             </div>
 
