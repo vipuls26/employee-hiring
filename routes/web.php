@@ -37,11 +37,9 @@ Route::prefix('/employee')->middleware('role:employee')->group(function () {
     Route::get('/view-application-status', [EmployeeController::class, 'viewApplicationStatus'])->name('employee.jobStatus');
 
     // add skill
-    Route::get('/add-skills', [EmployeeController::class, 'addSkillForm'])
-        ->name('employee.addSkill');
+    Route::get('/add-skills', [EmployeeController::class, 'addSkillForm'])->name('employee.addSkill');
 
-    Route::post('/add-skills', [EmployeeController::class, 'storeSkill'])
-        ->name('employee.skillStore');
+    Route::post('/add-skills', [EmployeeController::class, 'storeSkill'])->name('employee.skillStore');
 });
 
 // view resume

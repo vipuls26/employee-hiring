@@ -116,22 +116,29 @@ class EmployeeController extends Controller
     {
         $employee = Auth::user();
 
-        // Load the employee skills once so the form can pre-select saved items.
-        $employee->load(['skills:id,name']);
+        $employee->load('skills');
 
-        $skills = Skill::select('id', 'name')->orderBy('name')->get();
-        $selectedSkillIds = $employee->skills->pluck('id')->all();
+        $skills = Skill::all();
 
-        return view('employee.add-skill', compact('employee', 'skills', 'selectedSkillIds'));
+        $selectedSkills = $employee->skills
+            ->pluck('id')
+            ->toArray();
+
+        return view('employee.add-skill', compact(
+            'employee',
+            'skills',
+            'selectedSkills'
+        ));
     }
 
     public function storeSkill(SkillRequest $request)
     {
         $validated = $request->validated();
+
         $user = Auth::user();
+
         $user->skills()->sync($validated['skills']);
 
-        // redirect to skill add form
         return redirect()
             ->route('employee.addSkill')
             ->with('success', 'Skills updated successfully.');
